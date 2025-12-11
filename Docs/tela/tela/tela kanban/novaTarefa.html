@@ -1,0 +1,75 @@
+<div class="form-container">
+
+    <h2 class="section-title">Criar Nova Tarefa</h2>
+
+    <form class="task-form" id="formTarefa">
+
+        <div class="two-column-form">
+
+            <div class="form-group">
+                <label>ID da Tarefa</label>
+                <input type="text" id="idTarefa" value="000000 (Auto)" readonly class="read-only-field">
+            </div>
+
+            <div class="form-group">
+                <label>Aberto por</label>
+                <input type="text" id="abertoPor" value="Usuário Logado" readonly class="read-only-field">
+            </div>
+
+        </div>
+
+        <div class="two-column-form">
+
+            <div class="form-group">
+                <label>Prioridade</label>
+                <select id="prioridade" required>
+                    <option value="Normal">Normal</option>
+                    <option value="Alta">Alta</option>
+                    <option value="Baixa">Baixa</option>
+                </select>
+            </div>
+
+            <div class="form-group">
+                <label>Responsável</label>
+                <select id="responsavel" required>
+                    <option value="André Torres">Daniel Cardoso</option>
+                    <option value="Outro Usuário">Emilly Nascimento</option>
+                    <option value="Outro Usuário">Davi Marins</option>
+                    <option value="Outro Usuário">Gabrielly Moura</option>
+                </select>
+            </div>
+
+        </div>
+
+        <div class="form-group">
+            <label>Status da Tarefa</label>
+            <select id="statusTarefa" required>
+                <option value="pendente">A Fazer</option>
+                <option value="andamento">Em Andamento</option>
+                <option value="pronto">Pronto</option>
+            </select>
+        </div>
+
+        <div class="form-group">
+            <label>Título</label>
+            <input type="text" id="tituloTarefa" required>
+        </div>
+
+        <div class="form-group">
+            <label>Descrição</label>
+            <textarea id="descricaoTarefa" required></textarea>
+        </div>
+
+        <div class="form-group">
+            <label>Data de Entrega</label>
+            <input type="date" id="dataEntrega" required>
+        </div>
+
+        <div class="form-actions">
+            <button type="button" id="btnSalvar" class="btn-primary">Salvar</button>
+            <button type="button" onclick="mostrarTela('kanban')" class="btn-cancel">Cancelar</button>
+        </div>
+
+    </form>
+
+</div>

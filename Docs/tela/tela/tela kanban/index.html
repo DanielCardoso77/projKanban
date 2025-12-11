@@ -1,0 +1,241 @@
+<!DOCTYPE html>
+<html lang="pt-br">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Kanban</title>
+
+    <!-- CSS principal -->
+    <link rel="stylesheet" href="css/style.css">
+
+    <!-- Google Fonts -->
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;700&display=swap" rel="stylesheet">
+
+</head>
+<body>
+
+<div class="container">
+
+    <!-- HEADER -->
+    <header>
+        <div class="titulo">Kanban</div>
+
+        <nav>
+            <a onclick="mostrarTela('kanban')">Kanban</a>
+            <a onclick="mostrarTela('novaTarefa')">Nova Tarefa</a>
+            <a onclick="mostrarTela('novoUsuario')">Novo Usuário</a>
+        </nav>
+    </header>
+
+    <!-- KANBAN -->
+    <section id="kanban" class="tela ativa">
+        <div class="kanban-board">
+
+            <div class="column">
+                <h3 class="col-title">A Fazer</h3>
+                <div id="listaPendente" class="task-list"></div>
+            </div>
+
+            <div class="column">
+                <h3 class="col-title">Em Andamento</h3>
+                <div id="listaAndamento" class="task-list"></div>
+            </div>
+
+            <div class="column">
+                <h3 class="col-title">Pronto</h3>
+                <div id="listaPronto" class="task-list"></div>
+            </div>
+
+        </div>
+
+    </section>
+
+    <!-- NOVA TAREFA -->
+    <section id="novaTarefa" class="tela">
+
+        <div class="form-container">
+
+            <h2 class="section-title">Criar Nova Tarefa</h2>
+
+            <form class="task-form" id="formTarefa">
+
+                <!-- ID e ABERTO POR -->
+                <div class="two-column-form">
+
+                    <div class="form-group">
+                        <label>ID da Tarefa</label>
+                        <input type="text" id="idTarefa" value="000000 (Auto)" readonly class="read-only-field">
+                    </div>
+
+                    <div class="form-group">
+                        <label>Aberto por</label>
+                        <input type="text" id="abertoPor" value="Usuário Logado" readonly class="read-only-field">
+                    </div>
+
+                </div>
+
+                <!-- PRIORIDADE & RESPONSÁVEL -->
+                <div class="two-column-form">
+
+                    <div class="form-group">
+                        <label>Prioridade</label>
+                        <select id="prioridade" required>
+                            <option value="Normal">Normal</option>
+                            <option value="Alta">Alta</option>
+                            <option value="Baixa">Baixa</option>
+                        </select>
+                    </div>
+
+                    <div class="form-group">
+                        <label>Responsável</label>
+                        <select id="responsavel" required>
+                            <option value="André Torres">Daniel Cardoso</option>
+                            <option value="Outro Usuário">Emilly Nascimento</option>
+                            <option value="Outro Usuário">Davi Marins</option>
+                            <option value="Outro Usuário">Gabrielly Moura</option>
+                        </select>
+                    </div>
+
+                </div>
+
+                <!-- STATUS -->
+                <div class="form-group">
+                    <label>Status da Tarefa</label>
+                    <select id="statusTarefa" required>
+                        <option value="pendente">A Fazer</option>
+                        <option value="andamento">Em Andamento</option>
+                        <option value="pronto">Pronto</option>
+                    </select>
+                </div>
+
+                <!-- TÍTULO -->
+                <div class="form-group">
+                    <label>Título</label>
+                    <input type="text" id="tituloTarefa" required>
+                </div>
+
+                <!-- DESCRIÇÃO -->
+                <div class="form-group">
+                    <label>Descrição</label>
+                    <textarea id="descricaoTarefa" required></textarea>
+                </div>
+
+                <!-- DATA -->
+                <div class="form-group">
+                    <label>Data de Entrega</label>
+                    <input type="date" id="dataEntrega" required>
+                </div>
+
+                <!-- BOTÕES -->
+                <div class="form-actions">
+                    <button type="button" id="btnSalvar" class="btn-primary">Salvar</button>
+                    <button type="button" onclick="mostrarTela('kanban')" class="btn-cancel">Cancelar</button>
+                </div>
+
+            </form>
+
+        </div>
+
+    </section>
+
+    <!-- NOVO USUÁRIO -->
+    <section id="novoUsuario" class="tela">
+
+        <div class="form-container">
+
+            <h2 class="section-title">Criar Novo Usuário</h2>
+
+            <form>
+
+                <div class="form-group">
+                    <label>ID do Usuário</label>
+                    <input type="text" value="00010 (Auto)" readonly class="read-only-field">
+                </div>
+
+                <div class="form-group">
+                    <label>Nome Completo</label>
+                    <input type="text" required>
+                </div>
+
+                <div class="form-group">
+                    <label>Email</label>
+                    <input type="email" required>
+                </div>
+
+                <div class="form-group">
+                    <label>Senha</label>
+                    <input type="password" required>
+                </div>
+
+                <div class="form-actions">
+                    <button type="submit" class="btn-primary">Salvar</button>
+                    <button type="button" onclick="mostrarTela('kanban')" class="btn-cancel">Cancelar</button>
+                </div>
+
+            </form>
+
+        </div>
+
+    </section>
+
+</div>
+
+<!-- MODAL DE DETALHES -->
+<div id="task-details-modal" class="modal">
+
+    <div class="modal-content">
+
+        <h2 class="modal-title">Detalhes da Tarefa</h2>
+
+        <div class="form-group">
+            <input type="text" id="modal-titulo" readonly class="read-only-data">
+        </div>
+
+        <div class="two-column-form">
+
+            <div class="form-group">
+                <label>ID</label>
+                <input type="text" id="modal-id" readonly class="read-only-data">
+            </div>
+
+            <div class="form-group">
+                <label>Prioridade</label>
+                <input type="text" id="modal-prioridade" readonly class="read-only-data">
+            </div>
+
+        </div>
+
+        <div class="two-column-form">
+
+            <div class="form-group">
+                <label>Aberto por</label>
+                <input type="text" id="modal-aberto-por" readonly class="read-only-data">
+            </div>
+
+            <div class="form-group">
+                <label>Responsável</label>
+                <input type="text" id="modal-responsavel" readonly class="read-only-data">
+            </div>
+
+        </div>
+
+        <div class="form-group">
+            <label>Status</label>
+            <input type="text" id="modal-status" readonly class="read-only-data">
+        </div>
+
+        <div class="card-actions">
+            <button class="btn-action btn-edit" onclick="editarTarefa()">Editar</button>
+            <button class="btn-action btn-exclude">Excluir</button>
+        </div>
+
+        <button class="btn-close-modal" onclick="hideTaskDetails()">Fechar</button>
+
+    </div>
+</div>
+
+<!-- SCRIPT -->
+<script src="script.js"></script>
+
+</body>
+</html>

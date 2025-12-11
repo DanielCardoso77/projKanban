@@ -1,0 +1,110 @@
+<!DOCTYPE html>
+<html lang="pt-br">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Kanban</title>
+
+    <link rel="stylesheet" href="css/style.css">
+
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;700&display=swap" rel="stylesheet">
+
+</head>
+<body>
+
+<div class="container">
+
+    <header>
+        <div class="titulo">Kanban</div>
+
+        <nav>
+            <a onclick="mostrarTela('kanban')">Kanban</a>
+            <a onclick="mostrarTela('novaTarefa')">Nova Tarefa</a>
+            <a onclick="mostrarTela('novoUsuario')">Novo Usuário</a>
+        </nav>
+    </header>
+
+    <section id="kanban" class="tela ativa">
+        <div class="kanban-board">
+
+            <div class="column">
+                <h3 class="col-title">A Fazer</h3>
+                <div id="listaPendente" class="task-list"></div>
+            </div>
+
+            <div class="column">
+                <h3 class="col-title">Em Andamento</h3>
+                <div id="listaAndamento" class="task-list"></div>
+            </div>
+
+            <div class="column">
+                <h3 class="col-title">Pronto</h3>
+                <div id="listaPronto" class="task-list"></div>
+            </div>
+
+        </div>
+    </section>
+
+    <section id="novaTarefa" class="tela"></section> 
+    
+    <section id="novoUsuario" class="tela"></section> 
+
+</div>
+
+<div id="task-details-modal" class="modal">
+
+    <div class="modal-content">
+
+        <h2 class="modal-title">Detalhes da Tarefa</h2>
+
+        <div class="form-group">
+            <input type="text" id="modal-titulo" readonly class="read-only-data">
+        </div>
+
+        <div class="two-column-form">
+
+            <div class="form-group">
+                <label>ID</label>
+                <input type="text" id="modal-id" readonly class="read-only-data">
+            </div>
+
+            <div class="form-group">
+                <label>Prioridade</label>
+                <input type="text" id="modal-prioridade" readonly class="read-only-data">
+            </div>
+
+        </div>
+
+        <div class="two-column-form">
+
+            <div class="form-group">
+                <label>Aberto por</label>
+                <input type="text" id="modal-aberto-por" readonly class="read-only-data">
+            </div>
+
+            <div class="form-group">
+                <label>Responsável</label>
+                <input type="text" id="modal-responsavel" readonly class="read-only-data">
+            </div>
+
+        </div>
+
+        <div class="form-group">
+            <label>Status</label>
+            <input type="text" id="modal-status" readonly class="read-only-data">
+        </div>
+
+        <div class="card-actions">
+            <button class="btn-action btn-edit" onclick="editarTarefa()">Editar</button>
+            <button class="btn-action btn-exclude">Excluir</button>
+        </div>
+
+        <button class="btn-close-modal" onclick="hideTaskDetails()">Fechar</button>
+
+    </div>
+</div>
+
+<script src="script.js"></script>
+
+</body>
+</html>
